@@ -1,4 +1,4 @@
-import { cars, findCar } from '../shared/cars'
+import { cars, findCar } from '../src/data/cars'
 
 interface TestDriveRequest {
   carId?: unknown

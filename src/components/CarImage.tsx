@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import type { Car } from '../../shared/cars'
+import type { Car } from '../types'
 import { CarArt } from './CarArt'
 
 interface Props {

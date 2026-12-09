@@ -1,5 +1,5 @@
 ﻿import { useId } from 'react'
-import type { BodyStyle } from '../../shared/cars'
+import type { BodyStyle } from '../types'
 
 interface Shape {
   body: string

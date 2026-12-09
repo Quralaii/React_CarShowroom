@@ -1,5 +1,5 @@
-import type { Car } from '../../shared/cars'
 import { formatPrice } from '../format'
+import type { Car } from '../types'
 import { CarImage } from './CarImage'
 
 interface Props {

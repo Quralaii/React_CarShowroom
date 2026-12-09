@@ -28,12 +28,15 @@ Production: https://react_carshowroom.kuralaiadilbek1.workers.dev (Worker `react
 ```
 cloudflare.config.ts   конфиг Worker (плагин v2 не читает wrangler.jsonc)
 worker/index.ts        API: GET /api/cars, GET /api/cars/:id, POST /api/test-drive
-shared/cars.ts         каталог из 5 моделей и типы (общие для Worker и фронта)
-src/                   React-приложение
-  components/CarArt.tsx    SVG-силуэты кузовов с выбором цвета
-  components/CarCard.tsx   карточка в каталоге
-  components/CarDialog.tsx окно модели (<dialog>), характеристики, цвета
-  components/TestDriveForm.tsx  заявка на тест-драйв
+src/
+  types.ts             типы: Car, CarPhoto, Powertrain и др.
+  data/cars.ts         каталог из 5 моделей (его же импортирует Worker)
+  api.ts, format.ts, search.ts   запросы к API, формат цены, логика поиска
+  hooks/useCars.ts     загрузка каталога
+  App.tsx              только собирает страницу
+  components/          по одному компоненту в файле:
+    Header, Hero, Catalog, PowertrainFilter, SearchBar, CarCard, CarImage,
+    CarArt, CarDialog, CarDetails, TestDriveForm, Footer, PhotoCredits
 ```
 
 ## Модели

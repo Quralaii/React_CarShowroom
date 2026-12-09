@@ -17,5 +17,5 @@
     "noFallthroughCasesInSwitch": true
   },
   // .cloudflare/types генерируется плагином при `vite dev` / `vite build`
-  "include": ["worker", "shared", "cloudflare.config.ts", ".cloudflare/types"]
+  "include": ["worker", "src/types.ts", "src/data", "cloudflare.config.ts", ".cloudflare/types"]
 }

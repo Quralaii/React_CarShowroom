@@ -1,4 +1,4 @@
-import type { Car } from '../shared/cars'
+import type { Car } from './types'
 
 export async function fetchCars(signal?: AbortSignal): Promise<Car[]> {
   const res = await fetch('/api/cars', { signal })

@@ -1,48 +1,5 @@
-// Данные каталога. Используются и Worker-ом (API), и фронтендом (типы).
-
-export type BodyStyle = 'sedan' | 'limousine' | 'suv' | 'coupe' | 'liftback'
-export type Powertrain = 'Бензин' | 'Гибрид' | 'Электро'
-
-export interface CarColor {
-  name: string
-  hex: string
-}
-
-export interface CarPhoto {
-  /** Путь к файлу в public/ */
-  src: string
-  author: string
-  license: string
-  licenseUrl: string
-  /** Страница файла на Wikimedia Commons */
-  sourceUrl: string
-}
-
-export interface Car {
-  id: string
-  photo: CarPhoto
-  model: string
-  tagline: string
-  description: string
-  body: BodyStyle
-  bodyLabel: string
-  year: number
-  /** Цена, тенге */
-  priceKzt: number
-  powertrain: Powertrain
-  powerHp: number
-  torqueNm: number
-  /** Разгон 0–100 км/ч, секунды */
-  acceleration: number
-  topSpeedKmh: number
-  /** Запас хода (для электромобилей), км */
-  rangeKm?: number
-  /** Расход (для ДВС/гибридов), л/100 км */
-  consumption?: number
-  seats: number
-  colors: CarColor[]
-  features: string[]
-}
+﻿// Данные каталога. Их отдаёт Worker через /api/cars, фронтенд получает их по сети.
+import type { Car, CarPhoto } from '../types'
 
 // Все фото — Wikimedia Commons, CC BY-SA 4.0, уменьшены до 1280 px по ширине.
 const photo = (id: string, author: string, commonsFile: string): CarPhoto => ({
