@@ -27,7 +27,8 @@ export interface Car {
   body: BodyStyle
   bodyLabel: string
   year: number
-  priceUsd: number
+  /** Цена, тенге */
+  priceKzt: number
   powertrain: Powertrain
   powerHp: number
   torqueNm: number
@@ -53,6 +54,7 @@ const photo = (id: string, author: string, commonsFile: string): CarPhoto => ({
 })
 
 // Характеристики и цены ориентировочные — это демо-каталог.
+// Цены в тенге: пересчёт из USD по курсу ≈ 465,4 ₸ (09.12.2026), округление до 100 000 ₸.
 export const cars: Car[] = [
   {
     id: 'c-class',
@@ -64,7 +66,7 @@ export const cars: Car[] = [
     body: 'sedan',
     bodyLabel: 'Седан',
     year: 2026,
-    priceUsd: 49900,
+    priceKzt: 23_200_000,
     powertrain: 'Гибрид',
     powerHp: 258,
     torqueNm: 400,
@@ -90,7 +92,7 @@ export const cars: Car[] = [
     body: 'limousine',
     bodyLabel: 'Лимузин',
     year: 2026,
-    priceUsd: 124500,
+    priceKzt: 57_900_000,
     powertrain: 'Гибрид',
     powerHp: 503,
     torqueNm: 700,
@@ -116,7 +118,7 @@ export const cars: Car[] = [
     body: 'suv',
     bodyLabel: 'Внедорожник',
     year: 2026,
-    priceUsd: 185000,
+    priceKzt: 86_100_000,
     powertrain: 'Бензин',
     powerHp: 585,
     torqueNm: 850,
@@ -142,7 +144,7 @@ export const cars: Car[] = [
     body: 'coupe',
     bodyLabel: 'Купе',
     year: 2026,
-    priceUsd: 178000,
+    priceKzt: 82_800_000,
     powertrain: 'Бензин',
     powerHp: 577,
     torqueNm: 800,
@@ -168,7 +170,7 @@ export const cars: Car[] = [
     body: 'liftback',
     bodyLabel: 'Лифтбек',
     year: 2026,
-    priceUsd: 127000,
+    priceKzt: 59_100_000,
     powertrain: 'Электро',
     powerHp: 516,
     torqueNm: 855,

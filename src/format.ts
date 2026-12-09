@@ -1,7 +1,7 @@
-const usd = new Intl.NumberFormat('ru-RU', {
+const kzt = new Intl.NumberFormat('ru-KZ', {
   style: 'currency',
-  currency: 'USD',
+  currency: 'KZT',
   maximumFractionDigits: 0,
 })
 
-export const formatPrice = (value: number) => usd.format(value)
+export const formatPrice = (value: number) => kzt.format(value)

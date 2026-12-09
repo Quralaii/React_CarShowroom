@@ -35,7 +35,7 @@ export function CarCard({ car, onOpen }: Props) {
 
         <div className="card-footer">
           <div className="price">
-            <span className="muted small">от</span> {formatPrice(car.priceUsd)}
+            <span className="muted small">от</span> {formatPrice(car.priceKzt)}
           </div>
           <button className="btn" onClick={() => onOpen(car)}>
             Подробнее

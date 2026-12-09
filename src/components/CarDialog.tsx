@@ -97,7 +97,7 @@ function CarDetails({ car, onClose }: { car: Car; onClose: () => void }) {
           </ul>
 
           <div className="dialog-price">
-            <span className="muted small">Цена от</span> {formatPrice(car.priceUsd)}
+            <span className="muted small">Цена от</span> {formatPrice(car.priceKzt)}
           </div>
 
           <TestDriveForm carId={car.id} />
