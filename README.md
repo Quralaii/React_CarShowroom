@@ -35,8 +35,8 @@ src/
   hooks/useCars.ts     загрузка каталога
   App.tsx              только собирает страницу
   components/          по одному компоненту в файле:
-    Header, Hero, Catalog, PowertrainFilter, SearchBar, CarCard, CarImage,
-    CarArt, CarDialog, CarDetails, TestDriveForm, Footer, PhotoCredits
+    Header, Hero, Section, Catalog, CarGrid, PowertrainFilter, SearchBar, CarCard,
+    CarImage, CarArt, CarDialog, CarDetails, TestDriveForm, Footer, PhotoCredits
 ```
 
 ## Модели

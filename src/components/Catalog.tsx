@@ -1,8 +1,7 @@
 import { useMemo, useState } from 'react'
 import { matchesQuery } from '../search'
 import type { Car, PowertrainFilterValue } from '../types'
-import { CarCard } from './CarCard'
-import { CarDialog } from './CarDialog'
+import { CarGrid } from './CarGrid'
 import { PowertrainFilter } from './PowertrainFilter'
 import { SearchBar } from './SearchBar'
 
@@ -10,12 +9,13 @@ interface Props {
   cars: Car[]
   loading: boolean
   error: string | null
+  onOpen: (car: Car) => void
 }
 
-export function Catalog({ cars, loading, error }: Props) {
+// Все машины с фильтром по двигателю и поиском по названию
+export function Catalog({ cars, loading, error, onOpen }: Props) {
   const [filter, setFilter] = useState<PowertrainFilterValue>('Все')
   const [query, setQuery] = useState('')
-  const [selected, setSelected] = useState<Car | null>(null)
 
   const visible = useMemo(
     () => cars.filter((c) => (filter === 'Все' || c.powertrain === filter) && matchesQuery(c, query)),
@@ -23,9 +23,8 @@ export function Catalog({ cars, loading, error }: Props) {
   )
 
   return (
-    <section className="container catalog" id="catalog">
+    <>
       <div className="catalog-head">
-        <h2>Модели в наличии</h2>
         <PowertrainFilter value={filter} onChange={setFilter} />
       </div>
 
@@ -43,13 +42,7 @@ export function Catalog({ cars, loading, error }: Props) {
         </p>
       )}
 
-      <div className="grid">
-        {visible.map((car) => (
-          <CarCard key={car.id} car={car} onOpen={setSelected} />
-        ))}
-      </div>
-
-      <CarDialog car={selected} onClose={() => setSelected(null)} />
-    </section>
+      <CarGrid cars={visible} onOpen={onOpen} />
+    </>
   )
 }

@@ -27,6 +27,8 @@ export interface Car {
   body: BodyStyle
   bodyLabel: string
   year: number
+  /** Новинка: попадает в раздел «Новинки» */
+  isNew: boolean
   /** Цена, тенге */
   priceKzt: number
   powertrain: Powertrain

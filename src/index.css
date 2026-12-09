@@ -170,8 +170,18 @@ p {
 }
 
 /* ---------- catalog ---------- */
-.catalog {
-  padding: 64px 0 88px;
+main {
+  padding-bottom: 80px;
+}
+
+.section {
+  padding: 56px 0 0;
+}
+
+.section h2 {
+  margin-bottom: 24px;
+  font-size: 1.8rem;
+  font-weight: 600;
 }
 
 .catalog-head {
@@ -180,12 +190,7 @@ p {
   gap: 16px;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 28px;
-}
-
-.catalog-head h2 {
-  font-size: 1.8rem;
-  font-weight: 600;
+  margin-bottom: 16px;
 }
 
 .filters {
