@@ -28,3 +28,6 @@ dist-ssr
 
 # Claude Code local config
 .claude/
+
+# Local secrets (never commit)
+.secrets/

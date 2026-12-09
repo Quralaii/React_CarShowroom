@@ -17,19 +17,11 @@
 
 Production: https://react_carshowroom.kuralaiadilbek1.workers.dev (Worker `react_carshowroom`).
 
-Workflow `.github/workflows/ci-cd.yml`:
-
-- каждый push и pull request → `npm run lint` и `npm run build`;
-- push в `main` (и ручной запуск) → после успешной проверки `cf deploy` в production.
-
-Нужно один раз добавить секреты в GitHub (Settings → Secrets and variables → Actions):
-
-| Секрет                  | Значение                                                                   |
-| ----------------------- | -------------------------------------------------------------------------- |
-| `CLOUDFLARE_API_TOKEN`  | API-токен с правом **Workers Scripts: Edit** (шаблон «Edit Cloudflare Workers») |
-| `CLOUDFLARE_ACCOUNT_ID` | ID аккаунта Cloudflare (Workers & Pages → справа на странице обзора)       |
-
-Локальный деплой: `cf auth login`, затем `npm run deploy`.
+- **Проверка:** GitHub Actions (`.github/workflows/ci-cd.yml`) на каждый push и pull request запускает `npm run lint` и `npm run build`.
+- **Деплой:** делает Cloudflare Workers Builds. Репозиторий подключается к воркеру в панели Cloudflare
+  (Workers & Pages → `react_carshowroom` → Settings → Builds → Connect, ветка `main`).
+  Команды сборки: `npx cf build` и `npx cf deploy --prebuilt`. Токены в GitHub не нужны.
+- **Вручную:** `cf auth login`, затем `npm run deploy`.
 
 ## Структура
 
