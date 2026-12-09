@@ -1,7 +1,7 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import type { Car } from '../../shared/cars'
 import { formatPrice } from '../format'
-import { CarArt } from './CarArt'
+import { CarImage } from './CarImage'
 import { TestDriveForm } from './TestDriveForm'
 
 interface Props {
@@ -35,9 +35,6 @@ export function CarDialog({ car, onClose }: Props) {
 }
 
 function CarDetails({ car, onClose }: { car: Car; onClose: () => void }) {
-  const [colorIdx, setColorIdx] = useState(0)
-  const color = car.colors[colorIdx]
-
   const specs: [string, string][] = [
     ['Мощность', `${car.powerHp} л.с.`],
     ['Крутящий момент', `${car.torqueNm} Н·м`],
@@ -59,24 +56,25 @@ function CarDetails({ car, onClose }: { car: Car; onClose: () => void }) {
           <h2>{car.model}</h2>
           <p className="muted">{car.tagline}</p>
 
-          <div className="dialog-art">
-            <CarArt body={car.body} color={color.hex} />
-          </div>
+          <figure className="dialog-art">
+            <CarImage car={car} eager />
+            <figcaption className="muted small">
+              Фото: {car.photo.author},{' '}
+              <a href={car.photo.licenseUrl} target="_blank" rel="noreferrer">
+                {car.photo.license}
+              </a>
+              ,{' '}
+              <a href={car.photo.sourceUrl} target="_blank" rel="noreferrer">
+                Wikimedia Commons
+              </a>
+            </figcaption>
+          </figure>
 
-          <div className="swatches" role="radiogroup" aria-label="Цвет кузова">
-            {car.colors.map((c, i) => (
-              <button
-                key={c.name}
-                role="radio"
-                aria-checked={i === colorIdx}
-                aria-label={c.name}
-                title={c.name}
-                className={`swatch ${i === colorIdx ? 'active' : ''}`}
-                style={{ background: c.hex }}
-                onClick={() => setColorIdx(i)}
-              />
+          <div className="swatches">
+            <span className="muted small">Доступные цвета:</span>
+            {car.colors.map((c) => (
+              <span key={c.name} className="swatch" style={{ background: c.hex }} title={c.name} role="img" aria-label={c.name} />
             ))}
-            <span className="muted small">{color.name}</span>
           </div>
         </section>
 

@@ -104,6 +104,25 @@ export default function App() {
           </div>
           <div className="muted small">Пн–Вс · 9:00–21:00</div>
         </div>
+        {cars.length > 0 && (
+          <div className="container credits muted small">
+            <strong>Источники фото</strong> (Wikimedia Commons; изображения уменьшены, в карточках обрезаны по кадру):
+            <ul>
+              {cars.map((c) => (
+                <li key={c.id}>
+                  {c.model} —{' '}
+                  <a href={c.photo.sourceUrl} target="_blank" rel="noreferrer">
+                    {c.photo.author}
+                  </a>
+                  ,{' '}
+                  <a href={c.photo.licenseUrl} target="_blank" rel="noreferrer">
+                    {c.photo.license}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </footer>
 
       <CarDialog car={selected} onClose={() => setSelected(null)} />

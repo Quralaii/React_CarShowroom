@@ -1,6 +1,6 @@
 import type { Car } from '../../shared/cars'
 import { formatPrice } from '../format'
-import { CarArt } from './CarArt'
+import { CarImage } from './CarImage'
 
 interface Props {
   car: Car
@@ -11,7 +11,7 @@ export function CarCard({ car, onOpen }: Props) {
   return (
     <article className="card">
       <div className="card-art">
-        <CarArt body={car.body} color={car.colors[0].hex} />
+        <CarImage car={car} />
       </div>
       <div className="card-body">
         <div className="tags">

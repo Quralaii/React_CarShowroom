@@ -234,14 +234,30 @@ p {
 }
 
 .card-art {
-  padding: 20px 16px 0;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
   background: radial-gradient(circle at 50% 70%, #2a313b, var(--surface) 70%);
 }
 
+.card-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s;
+}
+
+.card:hover .card-art img {
+  transform: scale(1.04);
+}
+
+/* запасной вариант: силуэт вместо фото */
 .card-art svg {
   display: block;
   width: 100%;
   height: auto;
+  padding: 16px;
 }
 
 .card-body {
@@ -356,13 +372,31 @@ dd {
   margin: 20px 0 12px;
   border-radius: var(--radius);
   background: radial-gradient(circle at 50% 70%, #2a313b, var(--surface-2) 70%);
-  padding: 16px;
+  overflow: hidden;
+}
+
+.dialog-art img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
 }
 
 .dialog-art svg {
   display: block;
   width: 100%;
   height: auto;
+  padding: 16px;
+}
+
+.dialog-art figcaption {
+  padding: 8px 12px;
+  background: var(--surface-2);
+}
+
+.dialog-art figcaption a,
+.credits a {
+  text-decoration: underline;
 }
 
 .swatches {
@@ -372,16 +406,10 @@ dd {
 }
 
 .swatch {
-  width: 30px;
-  height: 30px;
+  width: 22px;
+  height: 22px;
   border-radius: 50%;
   border: 2px solid var(--border);
-  cursor: pointer;
-}
-
-.swatch.active {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent);
 }
 
 .specs {
@@ -457,6 +485,17 @@ dd {
   gap: 12px;
   justify-content: space-between;
   align-items: center;
+}
+
+.credits {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.credits ul {
+  margin: 6px 0 0;
+  padding-left: 18px;
 }
 
 @media (max-width: 760px) {

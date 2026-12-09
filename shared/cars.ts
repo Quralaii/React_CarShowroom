@@ -8,8 +8,19 @@ export interface CarColor {
   hex: string
 }
 
+export interface CarPhoto {
+  /** Путь к файлу в public/ */
+  src: string
+  author: string
+  license: string
+  licenseUrl: string
+  /** Страница файла на Wikimedia Commons */
+  sourceUrl: string
+}
+
 export interface Car {
   id: string
+  photo: CarPhoto
   model: string
   tagline: string
   description: string
@@ -32,10 +43,20 @@ export interface Car {
   features: string[]
 }
 
+// Все фото — Wikimedia Commons, CC BY-SA 4.0, уменьшены до 1280 px по ширине.
+const photo = (id: string, author: string, commonsFile: string): CarPhoto => ({
+  src: `/cars/${id}.jpg`,
+  author,
+  license: 'CC BY-SA 4.0',
+  licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+  sourceUrl: `https://commons.wikimedia.org/wiki/File:${commonsFile}`,
+})
+
 // Характеристики и цены ориентировочные — это демо-каталог.
 export const cars: Car[] = [
   {
     id: 'c-class',
+    photo: photo('c-class', 'Damian B Oh', 'Mercedes-Benz_W206_C_300_4MATIC_AMG_Line_Polar_White_(5).jpg'),
     model: 'C 300 4MATIC',
     tagline: 'Компактная роскошь на каждый день',
     description:
@@ -61,6 +82,7 @@ export const cars: Car[] = [
   },
   {
     id: 's-class',
+    photo: photo('s-class', 'Alexander-93', 'Mercedes-Benz_W223_1X7A7340.jpg'),
     model: 'S 580 4MATIC',
     tagline: 'Эталон представительского класса',
     description:
@@ -86,6 +108,7 @@ export const cars: Car[] = [
   },
   {
     id: 'g-class',
+    photo: photo('g-class', 'Dinkun Chen', 'MERCEDES-AMG_G_63_(W463)HONG_KONG.jpg'),
     model: 'G 63 AMG',
     tagline: 'Легенда бездорожья с характером AMG',
     description:
@@ -111,6 +134,7 @@ export const cars: Car[] = [
   },
   {
     id: 'amg-gt',
+    photo: photo('amg-gt', 'Alexander-93', 'Mercedes-AMG_C192_GT_63_S_E_Performance_IMG_9255.jpg'),
     model: 'AMG GT 63 4MATIC+',
     tagline: 'Спорткар, созданный в Аффальтербахе',
     description:
@@ -136,6 +160,7 @@ export const cars: Car[] = [
   },
   {
     id: 'eqs',
+    photo: photo('eqs', 'Trans-nyan', '2023_Mercedes-Benz_EQS_580_grey_front_three_quarter.jpg'),
     model: 'EQS 580 4MATIC',
     tagline: 'Будущее класса люкс — полностью электрическое',
     description:
