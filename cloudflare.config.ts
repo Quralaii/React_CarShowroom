@@ -3,7 +3,7 @@ import * as entrypoint from './worker/index.ts' with { type: 'cf-worker' }
 
 export default defineConfig({
   worker: {
-    name: 'mercedes-showroom',
+    name: 'react_carshowroom',
     compatibilityDate: '2026-12-01',
     entrypoint,
     observability: { enabled: true },

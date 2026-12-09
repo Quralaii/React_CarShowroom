@@ -13,6 +13,24 @@
 | `npm run lint`    | oxlint                                                  |
 | `npm run deploy`  | деплой через `cf deploy` (нужна авторизация `cf auth`)  |
 
+## Деплой и CI/CD
+
+Production: https://react_carshowroom.kuralaiadilbek1.workers.dev (Worker `react_carshowroom`).
+
+Workflow `.github/workflows/ci-cd.yml`:
+
+- каждый push и pull request → `npm run lint` и `npm run build`;
+- push в `main` (и ручной запуск) → после успешной проверки `cf deploy` в production.
+
+Нужно один раз добавить секреты в GitHub (Settings → Secrets and variables → Actions):
+
+| Секрет                  | Значение                                                                   |
+| ----------------------- | -------------------------------------------------------------------------- |
+| `CLOUDFLARE_API_TOKEN`  | API-токен с правом **Workers Scripts: Edit** (шаблон «Edit Cloudflare Workers») |
+| `CLOUDFLARE_ACCOUNT_ID` | ID аккаунта Cloudflare (Workers & Pages → справа на странице обзора)       |
+
+Локальный деплой: `cf auth login`, затем `npm run deploy`.
+
 ## Структура
 
 ```
