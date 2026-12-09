@@ -3,8 +3,17 @@ import type { Car, Powertrain } from '../shared/cars'
 import { fetchCars } from './api'
 import { CarCard } from './components/CarCard'
 import { CarDialog } from './components/CarDialog'
+import { SearchBar } from './components/SearchBar'
 
 const FILTERS: ('Все' | Powertrain)[] = ['Все', 'Бензин', 'Гибрид', 'Электро']
+
+// «c300», «C 300» и «c-300» ищутся одинаково: оставляем только буквы и цифры
+const normalize = (s: string) => s.toLowerCase().replace(/[^a-z0-9а-яё]/g, '')
+
+const matchesQuery = (car: Car, query: string) => {
+  const q = normalize(query)
+  return q === '' || normalize(`Mercedes-Benz ${car.model} ${car.id}`).includes(q)
+}
 
 export default function App() {
   const [cars, setCars] = useState<Car[]>([])
@@ -12,6 +21,7 @@ export default function App() {
   const [error, setError] = useState<string | null>(null)
   const [filter, setFilter] = useState<(typeof FILTERS)[number]>('Все')
   const [selected, setSelected] = useState<Car | null>(null)
+  const [query, setQuery] = useState('')
 
   useEffect(() => {
     const controller = new AbortController()
@@ -28,8 +38,8 @@ export default function App() {
   }, [])
 
   const visible = useMemo(
-    () => (filter === 'Все' ? cars : cars.filter((c) => c.powertrain === filter)),
-    [cars, filter],
+    () => cars.filter((c) => (filter === 'Все' || c.powertrain === filter) && matchesQuery(c, query)),
+    [cars, filter, query],
   )
 
   return (
@@ -80,13 +90,19 @@ export default function App() {
             </div>
           </div>
 
+          <SearchBar value={query} onChange={setQuery} />
+
           {loading && <p className="muted">Загружаем каталог…</p>}
           {error && (
             <p className="form-error" role="alert">
               {error}
             </p>
           )}
-          {!loading && !error && visible.length === 0 && <p className="muted">Нет моделей с таким типом двигателя.</p>}
+          {!loading && !error && visible.length === 0 && (
+            <p className="muted">
+              {query.trim() ? `Ничего не найдено по запросу «${query.trim()}».` : 'Нет моделей с таким типом двигателя.'}
+            </p>
+          )}
 
           <div className="grid">
             {visible.map((car) => (
